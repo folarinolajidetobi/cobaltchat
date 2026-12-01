@@ -26,16 +26,15 @@ jobs:
 
       - name: Build Debug APK
         run: |
-          GRADLEW_PATH=$(find project -name "gradlew" | head -n 1)
-          if [ -z "$GRADLEW_PATH" ]; then
-            echo "ERROR: No gradlew found in ZIP. Check the Extracted Files list above."
+          BUILD_FILE=$(find project -name "settings.gradle*" | head -n 1)
+          if [ -z "$BUILD_FILE" ]; then
+            echo "ERROR: No Android Gradle project found. Check the Extracted Files list above."
             exit 1
           fi
-          PROJECT_DIR=$(dirname "$GRADLEW_PATH")
-          echo "Found gradlew in: $PROJECT_DIR"
+          PROJECT_DIR=$(dirname "$BUILD_FILE")
+          echo "Found Android project in: $PROJECT_DIR"
           cd "$PROJECT_DIR"
-          chmod +x gradlew
-          ./gradlew assembleDebug
+          gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
