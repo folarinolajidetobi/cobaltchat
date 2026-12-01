@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "594289279492",
+    "project_id": "aylrx-labs-n8n",
+    "storage_bucket": "aylrx-labs-n8n.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:594289279492:android:1a78b851b1a0c6327a6b51",
+        "android_client_info": {
+          "package_name": "com.aistudio.cobaltchat.k7m2px"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "594289279492-pibq3nd4g771hec8l7lq5i1394jvhvj9.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.cobaltchat.k7m2px",
+            "certificate_hash": "8230ba75b3e0b16ca87ff019f6aa03256d7556bb"
+          }
+        },
+        {
+          "client_id": "594289279492-u1rqm2cvs56hkinee7qvjtjiaipke69r.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCoCoSXWtj-Xb81PQd0cevhUHGsnvzq6Qo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "594289279492-d1c2hs6q4g0pteqohu9esareel6hob6u.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

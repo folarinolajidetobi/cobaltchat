@@ -1,0 +1,200 @@
+{
+  "entities": {
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Public messenger profile and ECDH P-256 public key for encrypted chats",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "Visible user display name" },
+        "handle": { "type": "string", "description": "Unique @handle for chat lookup" },
+        "bio": { "type": "string", "description": "User bio text" },
+        "statusEmoji": { "type": "string", "description": "Custom status emoji" },
+        "statusText": { "type": "string", "description": "Custom status message" },
+        "presence": { "type": "string", "enum": ["online", "away", "busy", "offline"] },
+        "publicKeyB64": { "type": "string", "description": "Base64 X.509 ECDH P-256 public key" },
+        "photoUrl": { "type": "string", "description": "Optional avatar URL" },
+        "discoverable": { "type": "boolean", "description": "Whether visible in user directory" },
+        "lastSeenAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "handle", "presence", "publicKeyB64", "discoverable", "createdAt", "updatedAt"]
+    },
+    "UserPrivateAccount": {
+      "title": "UserPrivateAccount",
+      "description": "Owner-only PII and security/theme preferences",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "biometricLockEnabled": { "type": "boolean" },
+        "themeMode": { "type": "string", "enum": ["system", "light", "dark"] },
+        "bubbleStyle": { "type": "string", "enum": ["cobalt", "cyan", "oceanic"] },
+        "notificationsEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "biometricLockEnabled", "themeMode", "bubbleStyle", "notificationsEnabled", "createdAt", "updatedAt"]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Direct, group, or bot conversation metadata with wrapped E2EE keys",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["direct", "group", "bot"] },
+        "title": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "adminUids": { "type": "array" },
+        "wrappedKeys": { "type": "object" },
+        "attachedBotIds": { "type": "array" },
+        "botId": { "type": "string" },
+        "lastMessagePreview": { "type": "string" },
+        "lastMessageIv": { "type": "string" },
+        "lastMessageSenderId": { "type": "string" },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "typingBy": { "type": "object" },
+        "readTimestamps": { "type": "object" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "title", "memberUids", "adminUids", "wrappedKeys", "attachedBotIds", "lastMessagePreview", "lastMessageSenderId", "lastMessageAt", "typingBy", "readTimestamps", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Encrypted text, voice, file, or bot reply message in a chat thread",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderBotId": { "type": "string" },
+        "kind": { "type": "string", "enum": ["text", "voice", "file", "image", "bot_reply", "system"] },
+        "ciphertextB64": { "type": "string" },
+        "ivB64": { "type": "string" },
+        "keyVersion": { "type": "integer" },
+        "plainText": { "type": "string" },
+        "attachmentName": { "type": "string" },
+        "attachmentMime": { "type": "string" },
+        "attachmentSizeBytes": { "type": "integer" },
+        "voiceDurationMs": { "type": "integer" },
+        "waveformSamples": { "type": "array" },
+        "chunkCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["sent", "delivered", "read"] },
+        "readByUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chatId", "memberUids", "senderId", "senderName", "kind", "ciphertextB64", "ivB64", "keyVersion", "chunkCount", "status", "readByUids", "createdAt", "updatedAt"]
+    },
+    "EncryptedChunk": {
+      "title": "EncryptedChunk",
+      "description": "Encrypted binary chunk for voice messages and shared files",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "messageId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "index": { "type": "integer" },
+        "ciphertextB64": { "type": "string" },
+        "ivB64": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chatId", "messageId", "senderId", "memberUids", "index", "ciphertextB64", "ivB64", "createdAt"]
+    },
+    "VoiceCallSession": {
+      "title": "VoiceCallSession",
+      "description": "WebRTC E2EE audio call signaling document and call log",
+      "type": "object",
+      "properties": {
+        "callerId": { "type": "string" },
+        "calleeId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "callerName": { "type": "string" },
+        "calleeName": { "type": "string" },
+        "status": { "type": "string", "enum": ["ringing", "connected", "ended", "declined", "missed"] },
+        "callerPublicKeyB64": { "type": "string" },
+        "calleePublicKeyB64": { "type": "string" },
+        "sdpOffer": { "type": "string" },
+        "sdpAnswer": { "type": "string" },
+        "durationSec": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["callerId", "calleeId", "memberUids", "callerName", "calleeName", "status", "callerPublicKeyB64", "durationSec", "createdAt", "updatedAt"]
+    },
+    "IceCandidateRecord": {
+      "title": "IceCandidateRecord",
+      "description": "WebRTC ICE candidate exchanged during call setup",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "sdpMid": { "type": "string" },
+        "sdpMLineIndex": { "type": "integer" },
+        "candidate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "memberUids", "sdpMid", "sdpMLineIndex", "candidate", "createdAt"]
+    },
+    "WebhookBot": {
+      "title": "WebhookBot",
+      "description": "User-configured webhook bot with slash commands and execution telemetry",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "handle": { "type": "string" },
+        "description": { "type": "string" },
+        "avatarColorHex": { "type": "string" },
+        "triggerMode": { "type": "string", "enum": ["chat", "command", "both"] },
+        "webhookUrl": { "type": "string" },
+        "hasSigningSecret": { "type": "boolean" },
+        "commands": { "type": "array" },
+        "lastStatusCode": { "type": "integer" },
+        "lastLatencyMs": { "type": "integer" },
+        "lastResponsePreview": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "handle", "description", "avatarColorHex", "triggerMode", "webhookUrl", "hasSigningSecret", "commands", "lastStatusCode", "lastLatencyMs", "lastResponsePreview", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Public chat directory profiles and ECDH public keys"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateAccount" },
+      "description": "Owner-isolated PII and app preferences"
+    },
+    "/users/{userId}/bots/{botId}": {
+      "schema": { "$ref": "#/entities/WebhookBot" },
+      "description": "User-owned webhook bots and slash command configs"
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "1:1, group, and bot chat threads"
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages belonging to a chat thread"
+    },
+    "/chats/{chatId}/messages/{messageId}/chunks/{chunkIndex}": {
+      "schema": { "$ref": "#/entities/EncryptedChunk" },
+      "description": "Encrypted binary chunks for voice notes and files"
+    },
+    "/calls/{callId}": {
+      "schema": { "$ref": "#/entities/VoiceCallSession" },
+      "description": "WebRTC E2EE voice call sessions and history"
+    },
+    "/calls/{callId}/candidates/{candidateId}": {
+      "schema": { "$ref": "#/entities/IceCandidateRecord" },
+      "description": "ICE candidates for active WebRTC calls"
+    }
+  }
+}

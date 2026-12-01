@@ -1,0 +1,6 @@
+{
+  "name": "CobaltChat",
+  "description": "Encrypted real-time messenger with E2EE group chats, voice calls, voice notes, file sharing, biometric lock, customizable themes, and webhook bots.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,61 @@
+package com.example.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// Crisp Ocean Blue — Light Palette
+val LightBackground = Color(0xFFF5F8FC)
+val LightSurface = Color(0xFFFFFFFF)
+val LightSurfaceVariant = Color(0xFFEAF1F9)
+val LightSurfaceContainerHigh = Color(0xFFE1EBF6)
+val LightPrimary = Color(0xFF0066CC)
+val LightOnPrimary = Color(0xFFFFFFFF)
+val LightPrimaryContainer = Color(0xFFD6E9FF)
+val LightOnPrimaryContainer = Color(0xFF001E42)
+val LightSecondary = Color(0xFF0088CC)
+val LightOnSecondary = Color(0xFFFFFFFF)
+val LightSecondaryContainer = Color(0xFFD0F0FF)
+val LightOnSecondaryContainer = Color(0xFF00273D)
+val LightTertiary = Color(0xFF00A8E8)
+val LightOnTertiary = Color(0xFFFFFFFF)
+val LightTextPrimary = Color(0xFF0D1B2A)
+val LightTextSecondary = Color(0xFF53657B)
+val LightOutline = Color(0xFFD0DCEB)
+val LightError = Color(0xFFD92D20)
+val LightOnError = Color(0xFFFFFFFF)
+
+// Crisp Ocean Blue — Dark Palette
+val DarkBackground = Color(0xFF0B1220)
+val DarkSurface = Color(0xFF131D31)
+val DarkSurfaceVariant = Color(0xFF1A263D)
+val DarkSurfaceContainerHigh = Color(0xFF21314E)
+val DarkPrimary = Color(0xFF3898FF)
+val DarkOnPrimary = Color(0xFF001D3D)
+val DarkPrimaryContainer = Color(0xFF0B4A8B)
+val DarkOnPrimaryContainer = Color(0xFFD6E9FF)
+val DarkSecondary = Color(0xFF22D3EE)
+val DarkOnSecondary = Color(0xFF002A33)
+val DarkSecondaryContainer = Color(0xFF0A4352)
+val DarkOnSecondaryContainer = Color(0xFFCFFAFE)
+val DarkTertiary = Color(0xFF60A5FA)
+val DarkOnTertiary = Color(0xFF001D3D)
+val DarkTextPrimary = Color(0xFFF0F6FF)
+val DarkTextSecondary = Color(0xFF94A7C2)
+val DarkOutline = Color(0xFF283A57)
+val DarkError = Color(0xFFF97066)
+val DarkOnError = Color(0xFF3D0604)
+
+// Semantic Status & Chat Bubble Accents
+val EmeraldVerified = Color(0xFF0E9F6E)
+val EmeraldVerifiedContainerLight = Color(0xFFD1FAE5)
+val EmeraldVerifiedContainerDark = Color(0xFF064E3B)
+val AmberAway = Color(0xFFF59E0B)
+val RoseBusy = Color(0xFFEF4444)
+val ReadReceiptBlue = Color(0xFF22D3EE)
+
+// Bubble Style Accents
+val BubbleCobaltLight = Color(0xFF0066CC)
+val BubbleCobaltDark = Color(0xFF0F52BA)
+val BubbleCyanLight = Color(0xFF0284C7)
+val BubbleCyanDark = Color(0xFF0E7490)
+val BubbleOceanicLight = Color(0xFF1D4ED8)
+val BubbleOceanicDark = Color(0xFF1E40AF)
