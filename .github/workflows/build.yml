@@ -50,7 +50,7 @@ jobs:
         run: |
           if [ -n "$(git status --porcelain debug.keystore)" ]; then
             git config user.name "github-actions[bot]"
-            git config user.email "github-actions[bot]@://github.com"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
             git add debug.keystore
             git commit -m "Save permanent debug.keystore"
             git push
