@@ -27,11 +27,21 @@ jobs:
           BUILD_FILE=$(find project -name "settings.gradle*" | head -n 1)
           PROJECT_DIR=$(dirname "$BUILD_FILE")
           cd "$PROJECT_DIR"
-          keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          if [ -f "../../debug.keystore" ]; then
+            cp ../../debug.keystore debug.keystore
+          else
+            keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          fi
+          echo "=== YOUR SHA-1 FINGERPRINT ==="
+          keytool -list -v -keystore debug.keystore -alias androiddebugkey -storepass android -keypass android | grep "SHA1:"
+          echo "==============================="
           gradle assembleDebug
+          cp debug.keystore ../../debug.keystore
 
-      - name: Upload APK
+      - name: Upload APK and Keystore
         uses: actions/upload-artifact@v4
         with:
           name: cobaltchat-debug-apk
-          path: project/**/build/outputs/apk/debug/*.apk
+          path: |
+            project/**/build/outputs/apk/debug/*.apk
+            debug.keystore
