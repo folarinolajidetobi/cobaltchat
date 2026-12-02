@@ -3,7 +3,12 @@ name: Build Android APK
 on:
   push:
     branches: [ main, master ]
+    paths:
+      - 'cobaltchat.zip'
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -27,21 +32,32 @@ jobs:
           BUILD_FILE=$(find project -name "settings.gradle*" | head -n 1)
           PROJECT_DIR=$(dirname "$BUILD_FILE")
           cd "$PROJECT_DIR"
-          if [ -f "../../debug.keystore" ]; then
-            cp ../../debug.keystore debug.keystore
+          if [ -f "$GITHUB_WORKSPACE/debug.keystore" ]; then
+            cp "$GITHUB_WORKSPACE/debug.keystore" debug.keystore
           else
             keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+            cp debug.keystore "$GITHUB_WORKSPACE/debug.keystore"
+          fi
+          if [ -f "$GITHUB_WORKSPACE/google-services.json" ]; then
+            cp "$GITHUB_WORKSPACE/google-services.json" app/google-services.json
           fi
           echo "=== YOUR SHA-1 FINGERPRINT ==="
           keytool -list -v -keystore debug.keystore -alias androiddebugkey -storepass android -keypass android | grep "SHA1:"
           echo "==============================="
           gradle assembleDebug
-          cp debug.keystore ../../debug.keystore
 
-      - name: Upload APK and Keystore
+      - name: Save Keystore to Repo
+        run: |
+          if [ -n "$(git status --porcelain debug.keystore)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@://github.com"
+            git add debug.keystore
+            git commit -m "Save permanent debug.keystore"
+            git push
+          fi
+
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: cobaltchat-debug-apk
-          path: |
-            project/**/build/outputs/apk/debug/*.apk
-            debug.keystore
+          path: project/**/build/outputs/apk/debug/*.apk
